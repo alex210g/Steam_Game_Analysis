@@ -12,10 +12,10 @@ genres = ["Action", "Adventure", "Casual", "Indie", "RPG",
 
 def pull_genre(genre): 
     #Split the api url for easy combination of parameters. 
-    url1 = "https://steamspy.com/api.php?"
-    url2 = "request=genre"
-    url3 = f"&genre={genre}" 
-    url = url1 + url2 + url3
+    base_url = "https://steamspy.com/api.php?"
+    request_type = "request=genre"
+    genre_param = f"&genre={genre}" 
+    url = base_url + request_type + genre_param
     print(url)
 
     request_game_data = requests.get(url)
@@ -43,37 +43,37 @@ with open(curr_dir + "/data/games.json", "r") as f:
     genres_data = json.load(f)
 
 count_zero_hour_games = 0
-games_with_no_reviews = 0
+low_review_games = 0
 paid_games = []
 free_games = []
 
 for genre, games in genres_data.items():
     for appid, game in games.items(): 
-        gameID = game['appid']
+        game_id = game['appid']
         title = game['name']
         positive_review_count = game['positive'] 
         negative_review_count = game['negative']
-        price = int(game['price'])
-        dollars = price / 100
+        price_cents = int(game['price'])
+        price_dollars = price_cents / 100
         median_hours = game['median_forever'] / 60
 
         if median_hours == 0: 
             count_zero_hour_games += 1
             continue 
-        cost_per_hour = dollars / median_hours
+        cost_per_hour = price_dollars / median_hours
 
         if positive_review_count + negative_review_count <= 50: 
-            games_with_no_reviews += 1
+            low_review_games += 1
             continue 
         
-        positive_percentage = (int(positive_review_count) / (int(negative_review_count) + int(positive_review_count))) * 100
+        positive_percentage = ((positive_review_count) / ((negative_review_count) + (positive_review_count))) * 100
 
-        if dollars == 0: 
-            free_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive percentage': positive_percentage})
+        if price_dollars == 0: 
+            free_games.append({'genre': genre, 'appid': game_id, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': price_dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive_percentage': positive_percentage})
             continue
-        paid_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive percentage': positive_percentage})
+        paid_games.append({'genre': genre, 'appid': game_id, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': price_dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive_percentage': positive_percentage})
 
-print(f"# Free Games:", len(free_games), "\n# Paid Games:", len(paid_games), "\n# Games with zero hours played: ", count_zero_hour_games, "\n# Games with 50 or fewer reviews: ", games_with_no_reviews)
+print(f"# Free Games:", len(free_games), "\n# Paid Games:", len(paid_games), "\n# Games with zero hours played: ", count_zero_hour_games, "\n# Games with 50 or fewer reviews: ", low_review_games)
 
 def sort_games(games, sort_key, reverse=False): 
     return sorted(games, key=lambda x: x[sort_key], reverse=reverse)
@@ -82,31 +82,51 @@ sorted_free_games = sort_games(free_games, 'hours', reverse=True)
 sorted_paid_games = sort_games(paid_games, 'cost_per_hour') 
 sorted_paid_games_worst = sort_games(paid_games, 'cost_per_hour', reverse=True)
 
-def game_list_slicer(games, how_many, label): 
-    seen_games = []
+def print_top_games(games, how_many, label): 
+    seen_game_names = []
+    top_games_dicts = []
     counter = 0 
     print(label)
+
     for game in games: 
         if counter == how_many: 
             break
-        if game["name"] in seen_games: 
-            continue
-        else: 
-            counter += 1
-        seen_games.append(game["name"])
-        print(f"{game['name']}, has {game['hours']:.2f} hours, {game['positive percentage']:.2f}% positive reviews, and ${game['cost_per_hour']:.2f} cost per hour")
+        if game["name"] in seen_game_names: 
+            continue 
+        counter += 1
+        seen_game_names.append(game["name"])
+        print(f"{game['name']}, has {game['hours']:.2f} hours, {game['positive_percentage']:.2f}% positive reviews, and ${game['cost_per_hour']:.2f} cost per hour")
+
+        top_games_dicts.append(game)
+    return top_games_dicts
 
 #Paid Games
-game_list_slicer(sorted_paid_games, 5, "\nThe 5 most valuable paid games: ")
-game_list_slicer(sorted_paid_games_worst, 5, "\nThe 5 least valuable paid games: ")
+most_valuable_paid = print_top_games(sorted_paid_games, 5, "\nThe 5 most valuable paid games: ")
+least_valuable_paid = print_top_games(sorted_paid_games_worst, 5, "\nThe 5 least valuable paid games: ")
 
 #Free Games
-game_list_slicer(sorted_free_games, 5, "\nThe 5 most valuable free games: ")
+most_valuable_free = print_top_games(sorted_free_games, 5, "\nThe 5 most valuable free games: ")
+
+genre_medians = {}
+genre_top_3 = {}
 
 for genre in genres: 
     genre_list = []
     for game in sorted_paid_games: 
         if game['genre'] == genre:
             genre_list.append(game)
-    game_list_slicer(genre_list, 3, f"\nThe top 3 games of {genre} genre are: ")
+
+    genre_length = len(genre_list)
+    
+    if genre_length > 0: 
+        #genre_list is already sorted. So this takes the median. [genre_length] acts as a calculated index to achieve the desired index to calculate the median. Handles both even and odd lengths.  
+        genre_median = (genre_list[genre_length // 2]['cost_per_hour'] + genre_list[(genre_length - 1) // 2]['cost_per_hour']) / 2
+        genre_medians[genre] = round(genre_median, 2)
+    else: 
+        continue
+
+    genre_top_3[genre] = print_top_games(genre_list, 3, f"\nThe top 3 games of {genre} genre are: ")
+
+    print(f"{genre} Median Cost Per Hour: ${genre_median:.2f}")
+
 
