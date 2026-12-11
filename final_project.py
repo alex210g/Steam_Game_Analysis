@@ -65,13 +65,13 @@ for genre, games in genres_data.items():
         if positive_review_count + negative_review_count <= 50: 
             games_with_no_reviews += 1
             continue 
-        # print(f"{genre}: Price: ${dollars:.2f}, {game['name']} costs ${cost_per_hour:.2f} per hour of gameplay.")
+        
+        positive_percentage = (int(positive_review_count) / (int(negative_review_count) + int(positive_review_count))) * 100
 
         if dollars == 0: 
-            # print(f"{game['name']} is free.")
-            free_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours})
+            free_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive percentage': positive_percentage})
             continue
-        paid_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours})
+        paid_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours, 'positive percentage': positive_percentage})
 
 print(f"# Free Games:", len(free_games), "\n# Paid Games:", len(paid_games), "\n# Games with zero hours played: ", count_zero_hour_games, "\n# Games with 50 or fewer reviews: ", games_with_no_reviews)
 
@@ -94,7 +94,7 @@ def game_list_slicer(games, how_many, label):
         else: 
             counter += 1
         seen_games.append(game["name"])
-        print(game['name'])
+        print(f"{game['name']}, has {game['hours']:.2f} hours, {game['positive percentage']:.2f}% positive reviews, and ${game['cost_per_hour']:.2f} cost per hour")
 
 #Paid Games
 game_list_slicer(sorted_paid_games, 5, "\nThe 5 most valuable paid games: ")
@@ -109,3 +109,4 @@ for genre in genres:
         if game['genre'] == genre:
             genre_list.append(game)
     game_list_slicer(genre_list, 3, f"\nThe top 3 games of {genre} genre are: ")
+
