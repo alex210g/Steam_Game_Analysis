@@ -1,5 +1,4 @@
 from time import sleep
-
 import requests
 import json
 import os
@@ -9,7 +8,7 @@ pull_new_data = False
 curr_dir = os.path.dirname(__file__)
 
 genres = ["Action", "Adventure", "Casual", "Indie", "RPG",
-          "Simulation", "Sports", "Strategy", "Racing"]
+          "Simulation", "Sports", "Strategy", "Racing", "Massively Multiplayer"]
 
 def pull_genre(genre): 
     #Split the api url for easy combination of parameters. 
@@ -63,22 +62,50 @@ for genre, games in genres_data.items():
             continue 
         cost_per_hour = dollars / median_hours
 
-        if positive_review_count <= 50 or negative_review_count <= 50: 
+        if positive_review_count + negative_review_count <= 50: 
             games_with_no_reviews += 1
             continue 
         # print(f"{genre}: Price: ${dollars:.2f}, {game['name']} costs ${cost_per_hour:.2f} per hour of gameplay.")
 
         if dollars == 0: 
             # print(f"{game['name']} is free.")
-            free_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour})
+            free_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours})
             continue
-        paid_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour})
+        paid_games.append({'genre': genre, 'appid': gameID, 'name': title, 'positive': positive_review_count, 'negative': negative_review_count, 'price': dollars, 'cost_per_hour': cost_per_hour, 'hours': median_hours})
 
 print(f"# Free Games:", len(free_games), "\n# Paid Games:", len(paid_games), "\n# Games with zero hours played: ", count_zero_hour_games, "\n# Games with 50 or fewer reviews: ", games_with_no_reviews)
 
-for game in free_games: 
-    if game['cost_per_hour'] > 100: 
-        print(f"{game['name']}s cost per hour is ${game['cost_per_hour']}")
-for game in paid_games: 
-        if game['cost_per_hour'] > 100: 
-            print(f"{game['name']}s cost per hour is ${game['cost_per_hour']}")
+def sort_games(games, sort_key, reverse=False): 
+    return sorted(games, key=lambda x: x[sort_key], reverse=reverse)
+
+sorted_free_games = sort_games(free_games, 'hours', reverse=True)
+sorted_paid_games = sort_games(paid_games, 'cost_per_hour') 
+sorted_paid_games_worst = sort_games(paid_games, 'cost_per_hour', reverse=True)
+
+def game_list_slicer(games, how_many, label): 
+    seen_games = []
+    counter = 0 
+    print(label)
+    for game in games: 
+        if counter == how_many: 
+            break
+        if game["name"] in seen_games: 
+            continue
+        else: 
+            counter += 1
+        seen_games.append(game["name"])
+        print(game['name'])
+
+#Paid Games
+game_list_slicer(sorted_paid_games, 5, "\nThe 5 most valuable paid games: ")
+game_list_slicer(sorted_paid_games_worst, 5, "\nThe 5 least valuable paid games: ")
+
+#Free Games
+game_list_slicer(sorted_free_games, 5, "\nThe 5 most valuable free games: ")
+
+for genre in genres: 
+    genre_list = []
+    for game in sorted_paid_games: 
+        if game['genre'] == genre:
+            genre_list.append(game)
+    game_list_slicer(genre_list, 3, f"\nThe top 3 games of {genre} genre are: ")
