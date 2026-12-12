@@ -1,21 +1,19 @@
 {
     "summary": {
-        "count_zero_hour_games": 2370,
-        "low_review_games": 20,
-        "paid_games": 3167,
-        "free_games": 455
+        "count_zero_hour_games": 1685,
+        "low_review_games": 16,
+        "paid_games": 2517,
+        "free_games": 327
     },
     "genre_medians": {
         "Action": 2.62,
         "Adventure": 2.31,
         "Casual": 2.05,
-        "Indie": 2.25,
         "RPG": 1.8,
         "Simulation": 2.21,
         "Sports": 4.22,
         "Strategy": 2.05,
-        "Racing": 3.17,
-        "Massively Multiplayer": 1.49
+        "Racing": 3.17
     },
     "most_valuable_paid": [
         {
@@ -294,41 +292,6 @@
                 "positive_percentage": 76.57430730478589
             }
         ],
-        "Indie": [
-            {
-                "genre": "Indie",
-                "appid": 1283970,
-                "name": "YoloMouse - Cursor Changer",
-                "positive": 2831,
-                "negative": 227,
-                "price": 4.99,
-                "cost_per_hour": 0.0019759246060030095,
-                "hours": 2525.4,
-                "positive_percentage": 92.57684761281884
-            },
-            {
-                "genre": "Indie",
-                "appid": 1366800,
-                "name": "Crosshair X",
-                "positive": 41868,
-                "negative": 2973,
-                "price": 9.99,
-                "cost_per_hour": 0.02601336689523479,
-                "hours": 384.03333333333336,
-                "positive_percentage": 93.36990700475012
-            },
-            {
-                "genre": "Indie",
-                "appid": 1267910,
-                "name": "Melvor Idle",
-                "positive": 13378,
-                "negative": 1488,
-                "price": 3.99,
-                "cost_per_hour": 0.054187415119963785,
-                "hours": 73.63333333333334,
-                "positive_percentage": 89.99058253733351
-            }
-        ],
         "RPG": [
             {
                 "genre": "RPG",
@@ -502,41 +465,6 @@
                 "cost_per_hour": 0.6128834355828221,
                 "hours": 16.3,
                 "positive_percentage": 98.49056603773585
-            }
-        ],
-        "Massively Multiplayer": [
-            {
-                "genre": "Massively Multiplayer",
-                "appid": 359320,
-                "name": "Elite Dangerous",
-                "positive": 63800,
-                "negative": 19541,
-                "price": 4.99,
-                "cost_per_hour": 0.20120967741935483,
-                "hours": 24.8,
-                "positive_percentage": 76.55295712794424
-            },
-            {
-                "genre": "Massively Multiplayer",
-                "appid": 2399830,
-                "name": "ARK: Survival Ascended",
-                "positive": 67638,
-                "negative": 44179,
-                "price": 11.24,
-                "cost_per_hour": 0.20567246111619397,
-                "hours": 54.65,
-                "positive_percentage": 60.489907616909775
-            },
-            {
-                "genre": "Massively Multiplayer",
-                "appid": 903950,
-                "name": "Last Oasis",
-                "positive": 12985,
-                "negative": 7459,
-                "price": 9.89,
-                "cost_per_hour": 0.3337457817772779,
-                "hours": 29.633333333333333,
-                "positive_percentage": 63.5149677166895
             }
         ]
     }
