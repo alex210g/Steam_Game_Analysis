@@ -2,13 +2,14 @@ from time import sleep
 import requests
 import json
 import os
+from datetime import date
 
 
-pull_new_data = False
+today = date.today()
+pull_new_data = True
 curr_dir = os.path.dirname(__file__)
 
-genres = ["Action", "Adventure", "Casual", "Indie", "RPG",
-          "Simulation", "Sports", "Strategy", "Racing", "Massively Multiplayer"]
+genres = ["Action", "Adventure", "Casual", "Indie", "RPG","Simulation", "Sports", "Strategy", "Racing", "Massively Multiplayer"]
 
 def pull_genre(genre): 
     #Split the api url for easy combination of parameters. 
@@ -34,9 +35,14 @@ if pull_new_data:
             print(f"Genre {genre} returned no games.")
         sleep(1) # sleep for 1 second to avoid overloading the api and getting rate limited. 
     if len(all_genres) > 0:
+        # Save the lastest pull (this is the file always used below)
         with open(curr_dir +"/" + "data/games.json", "w") as f: 
             json.dump(all_genres, f, indent=4)
-    else: 
+
+        #Save a dated archive copy so earlier pulls are never fully overwritten
+        with open(curr_dir +"/" + f"data/games_{today}.json", "w") as f: 
+            json.dump(all_genres, f, indent=4)
+    else:
         print("No genres returned any games.")
 
 with open(curr_dir + "/data/games.json", "r") as f:
@@ -95,7 +101,7 @@ def print_top_games(games, how_many, label):
             continue 
         counter += 1
         seen_game_names.append(game["name"])
-        print(f"{game['name']}, has {game['hours']:.2f} hours, {game['positive_percentage']:.2f}% positive reviews, and ${game['cost_per_hour']:.2f} cost per hour")
+        print(f"{game['name']}, has {game['hours']:.2f} hours, {game['positive_percentage']:.2f}% positive reviews, and ${game['cost_per_hour']:.4f} cost per hour")
 
         top_games_dicts.append(game)
     return top_games_dicts
@@ -130,3 +136,19 @@ for genre in genres:
     print(f"{genre} Median Cost Per Hour: ${genre_median:.2f}")
 
 
+steam_analysis_results = {
+    "summary": {
+        "count_zero_hour_games": count_zero_hour_games,
+        "low_review_games":low_review_games,
+        "paid_games": len(paid_games),
+        "free_games": len(free_games)
+    },
+    "genre_medians": genre_medians,
+    "most_valuable_paid": most_valuable_paid,
+    "least_valuable_paid": least_valuable_paid,
+    "most_valuable_free": most_valuable_free,
+    "genre_top_3": genre_top_3,
+    }
+
+with open(curr_dir +"/" + "results.json", "w") as f: 
+    json.dump(steam_analysis_results, f, indent=4)

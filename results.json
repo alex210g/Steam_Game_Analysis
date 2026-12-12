@@ -1,0 +1,543 @@
+{
+    "summary": {
+        "count_zero_hour_games": 2370,
+        "low_review_games": 20,
+        "paid_games": 3167,
+        "free_games": 455
+    },
+    "genre_medians": {
+        "Action": 2.62,
+        "Adventure": 2.31,
+        "Casual": 2.05,
+        "Indie": 2.25,
+        "RPG": 1.8,
+        "Simulation": 2.21,
+        "Sports": 4.22,
+        "Strategy": 2.05,
+        "Racing": 3.17,
+        "Massively Multiplayer": 1.49
+    },
+    "most_valuable_paid": [
+        {
+            "genre": "Action",
+            "appid": 1283970,
+            "name": "YoloMouse - Cursor Changer",
+            "positive": 2831,
+            "negative": 227,
+            "price": 4.99,
+            "cost_per_hour": 0.0019759246060030095,
+            "hours": 2525.4,
+            "positive_percentage": 92.57684761281884
+        },
+        {
+            "genre": "Action",
+            "appid": 1366800,
+            "name": "Crosshair X",
+            "positive": 41868,
+            "negative": 2973,
+            "price": 9.99,
+            "cost_per_hour": 0.02601336689523479,
+            "hours": 384.03333333333336,
+            "positive_percentage": 93.36990700475012
+        },
+        {
+            "genre": "Adventure",
+            "appid": 1267910,
+            "name": "Melvor Idle",
+            "positive": 13378,
+            "negative": 1488,
+            "price": 3.99,
+            "cost_per_hour": 0.054187415119963785,
+            "hours": 73.63333333333334,
+            "positive_percentage": 89.99058253733351
+        },
+        {
+            "genre": "Casual",
+            "appid": 1454400,
+            "name": "Cookie Clicker",
+            "positive": 86451,
+            "negative": 3211,
+            "price": 4.99,
+            "cost_per_hour": 0.05804575416828228,
+            "hours": 85.96666666666667,
+            "positive_percentage": 96.418772724231
+        },
+        {
+            "genre": "Casual",
+            "appid": 1303740,
+            "name": "Love n Dream",
+            "positive": 304,
+            "negative": 93,
+            "price": 2.99,
+            "cost_per_hour": 0.12906474820143884,
+            "hours": 23.166666666666668,
+            "positive_percentage": 76.57430730478589
+        }
+    ],
+    "least_valuable_paid": [
+        {
+            "genre": "Action",
+            "appid": 1304400,
+            "name": "The End of Dyeus",
+            "positive": 160,
+            "negative": 21,
+            "price": 14.99,
+            "cost_per_hour": 449.7,
+            "hours": 0.03333333333333333,
+            "positive_percentage": 88.39779005524862
+        },
+        {
+            "genre": "Sports",
+            "appid": 602490,
+            "name": "Blood Bowl: Death Zone",
+            "positive": 44,
+            "negative": 133,
+            "price": 29.99,
+            "cost_per_hour": 359.88,
+            "hours": 0.08333333333333333,
+            "positive_percentage": 24.858757062146893
+        },
+        {
+            "genre": "Adventure",
+            "appid": 1309710,
+            "name": "The Stone of Madness",
+            "positive": 156,
+            "negative": 47,
+            "price": 29.99,
+            "cost_per_hour": 149.95,
+            "hours": 0.2,
+            "positive_percentage": 76.84729064039408
+        },
+        {
+            "genre": "Action",
+            "appid": 1300600,
+            "name": "Blind Drive",
+            "positive": 343,
+            "negative": 11,
+            "price": 9.99,
+            "cost_per_hour": 149.85,
+            "hours": 0.06666666666666667,
+            "positive_percentage": 96.89265536723164
+        },
+        {
+            "genre": "Casual",
+            "appid": 1309200,
+            "name": "3D Math - Ultra",
+            "positive": 203,
+            "negative": 17,
+            "price": 4.99,
+            "cost_per_hour": 149.70000000000002,
+            "hours": 0.03333333333333333,
+            "positive_percentage": 92.27272727272727
+        }
+    ],
+    "most_valuable_free": [
+        {
+            "genre": "Action",
+            "appid": 730,
+            "name": "Counter-Strike: Global Offensive",
+            "positive": 8594064,
+            "negative": 1430735,
+            "price": 0.0,
+            "cost_per_hour": 0.0,
+            "hours": 130.66666666666666,
+            "positive_percentage": 85.72804302609957
+        },
+        {
+            "genre": "Casual",
+            "appid": 5135440,
+            "name": "DPS: Desktop Pension Squad",
+            "positive": 1431,
+            "negative": 577,
+            "price": 0.0,
+            "cost_per_hour": 0.0,
+            "hours": 107.01666666666667,
+            "positive_percentage": 71.26494023904382
+        },
+        {
+            "genre": "Action",
+            "appid": 440,
+            "name": "Team Fortress 2",
+            "positive": 1153659,
+            "negative": 112381,
+            "price": 0.0,
+            "cost_per_hour": 0.0,
+            "hours": 76.4,
+            "positive_percentage": 91.12342422040378
+        },
+        {
+            "genre": "Casual",
+            "appid": 1129190,
+            "name": "Our Life: Beginnings & Always",
+            "positive": 13796,
+            "negative": 180,
+            "price": 0.0,
+            "cost_per_hour": 0.0,
+            "hours": 41.9,
+            "positive_percentage": 98.71207784773898
+        },
+        {
+            "genre": "Action",
+            "appid": 570,
+            "name": "Dota 2",
+            "positive": 2287060,
+            "negative": 560562,
+            "price": 0.0,
+            "cost_per_hour": 0.0,
+            "hours": 38.916666666666664,
+            "positive_percentage": 80.3147327840563
+        }
+    ],
+    "genre_top_3": {
+        "Action": [
+            {
+                "genre": "Action",
+                "appid": 1283970,
+                "name": "YoloMouse - Cursor Changer",
+                "positive": 2831,
+                "negative": 227,
+                "price": 4.99,
+                "cost_per_hour": 0.0019759246060030095,
+                "hours": 2525.4,
+                "positive_percentage": 92.57684761281884
+            },
+            {
+                "genre": "Action",
+                "appid": 1366800,
+                "name": "Crosshair X",
+                "positive": 41868,
+                "negative": 2973,
+                "price": 9.99,
+                "cost_per_hour": 0.02601336689523479,
+                "hours": 384.03333333333336,
+                "positive_percentage": 93.36990700475012
+            },
+            {
+                "genre": "Action",
+                "appid": 239140,
+                "name": "Dying Light",
+                "positive": 360761,
+                "negative": 18063,
+                "price": 2.49,
+                "cost_per_hour": 0.14675834970530455,
+                "hours": 16.966666666666665,
+                "positive_percentage": 95.23182269338795
+            }
+        ],
+        "Adventure": [
+            {
+                "genre": "Adventure",
+                "appid": 1366800,
+                "name": "Crosshair X",
+                "positive": 41868,
+                "negative": 2973,
+                "price": 9.99,
+                "cost_per_hour": 0.02601336689523479,
+                "hours": 384.03333333333336,
+                "positive_percentage": 93.36990700475012
+            },
+            {
+                "genre": "Adventure",
+                "appid": 1267910,
+                "name": "Melvor Idle",
+                "positive": 13378,
+                "negative": 1488,
+                "price": 3.99,
+                "cost_per_hour": 0.054187415119963785,
+                "hours": 73.63333333333334,
+                "positive_percentage": 89.99058253733351
+            },
+            {
+                "genre": "Adventure",
+                "appid": 207610,
+                "name": "The Walking Dead",
+                "positive": 52906,
+                "negative": 1385,
+                "price": 1.49,
+                "cost_per_hour": 0.1308931185944363,
+                "hours": 11.383333333333333,
+                "positive_percentage": 97.44893260393067
+            }
+        ],
+        "Casual": [
+            {
+                "genre": "Casual",
+                "appid": 1267910,
+                "name": "Melvor Idle",
+                "positive": 13378,
+                "negative": 1488,
+                "price": 3.99,
+                "cost_per_hour": 0.054187415119963785,
+                "hours": 73.63333333333334,
+                "positive_percentage": 89.99058253733351
+            },
+            {
+                "genre": "Casual",
+                "appid": 1454400,
+                "name": "Cookie Clicker",
+                "positive": 86451,
+                "negative": 3211,
+                "price": 4.99,
+                "cost_per_hour": 0.05804575416828228,
+                "hours": 85.96666666666667,
+                "positive_percentage": 96.418772724231
+            },
+            {
+                "genre": "Casual",
+                "appid": 1303740,
+                "name": "Love n Dream",
+                "positive": 304,
+                "negative": 93,
+                "price": 2.99,
+                "cost_per_hour": 0.12906474820143884,
+                "hours": 23.166666666666668,
+                "positive_percentage": 76.57430730478589
+            }
+        ],
+        "Indie": [
+            {
+                "genre": "Indie",
+                "appid": 1283970,
+                "name": "YoloMouse - Cursor Changer",
+                "positive": 2831,
+                "negative": 227,
+                "price": 4.99,
+                "cost_per_hour": 0.0019759246060030095,
+                "hours": 2525.4,
+                "positive_percentage": 92.57684761281884
+            },
+            {
+                "genre": "Indie",
+                "appid": 1366800,
+                "name": "Crosshair X",
+                "positive": 41868,
+                "negative": 2973,
+                "price": 9.99,
+                "cost_per_hour": 0.02601336689523479,
+                "hours": 384.03333333333336,
+                "positive_percentage": 93.36990700475012
+            },
+            {
+                "genre": "Indie",
+                "appid": 1267910,
+                "name": "Melvor Idle",
+                "positive": 13378,
+                "negative": 1488,
+                "price": 3.99,
+                "cost_per_hour": 0.054187415119963785,
+                "hours": 73.63333333333334,
+                "positive_percentage": 89.99058253733351
+            }
+        ],
+        "RPG": [
+            {
+                "genre": "RPG",
+                "appid": 1267910,
+                "name": "Melvor Idle",
+                "positive": 13378,
+                "negative": 1488,
+                "price": 3.99,
+                "cost_per_hour": 0.054187415119963785,
+                "hours": 73.63333333333334,
+                "positive_percentage": 89.99058253733351
+            },
+            {
+                "genre": "RPG",
+                "appid": 1289380,
+                "name": "Sheltered 2",
+                "positive": 923,
+                "negative": 1103,
+                "price": 3.99,
+                "cost_per_hour": 0.13766532489936745,
+                "hours": 28.983333333333334,
+                "positive_percentage": 45.55774925962488
+            },
+            {
+                "genre": "RPG",
+                "appid": 239140,
+                "name": "Dying Light",
+                "positive": 360761,
+                "negative": 18063,
+                "price": 2.49,
+                "cost_per_hour": 0.14675834970530455,
+                "hours": 16.966666666666665,
+                "positive_percentage": 95.23182269338795
+            }
+        ],
+        "Simulation": [
+            {
+                "genre": "Simulation",
+                "appid": 1454400,
+                "name": "Cookie Clicker",
+                "positive": 86451,
+                "negative": 3211,
+                "price": 4.99,
+                "cost_per_hour": 0.05804575416828228,
+                "hours": 85.96666666666667,
+                "positive_percentage": 96.418772724231
+            },
+            {
+                "genre": "Simulation",
+                "appid": 1284820,
+                "name": "Desktop Kanojo",
+                "positive": 1284,
+                "negative": 215,
+                "price": 2.99,
+                "cost_per_hour": 0.13478587528174304,
+                "hours": 22.183333333333334,
+                "positive_percentage": 85.657104736491
+            },
+            {
+                "genre": "Simulation",
+                "appid": 1289380,
+                "name": "Sheltered 2",
+                "positive": 923,
+                "negative": 1103,
+                "price": 3.99,
+                "cost_per_hour": 0.13766532489936745,
+                "hours": 28.983333333333334,
+                "positive_percentage": 45.55774925962488
+            }
+        ],
+        "Sports": [
+            {
+                "genre": "Sports",
+                "appid": 1287590,
+                "name": "Tour de France 2020",
+                "positive": 98,
+                "negative": 24,
+                "price": 19.99,
+                "cost_per_hour": 0.34896712249054407,
+                "hours": 57.28333333333333,
+                "positive_percentage": 80.32786885245902
+            },
+            {
+                "genre": "Sports",
+                "appid": 1290220,
+                "name": "Elasto Mania Remastered",
+                "positive": 261,
+                "negative": 4,
+                "price": 9.99,
+                "cost_per_hour": 0.6128834355828221,
+                "hours": 16.3,
+                "positive_percentage": 98.49056603773585
+            },
+            {
+                "genre": "Sports",
+                "appid": 415200,
+                "name": "Motorsport Manager",
+                "positive": 10593,
+                "negative": 987,
+                "price": 19.99,
+                "cost_per_hour": 0.6693080357142857,
+                "hours": 29.866666666666667,
+                "positive_percentage": 91.47668393782384
+            }
+        ],
+        "Strategy": [
+            {
+                "genre": "Strategy",
+                "appid": 1454400,
+                "name": "Cookie Clicker",
+                "positive": 86451,
+                "negative": 3211,
+                "price": 4.99,
+                "cost_per_hour": 0.05804575416828228,
+                "hours": 85.96666666666667,
+                "positive_percentage": 96.418772724231
+            },
+            {
+                "genre": "Strategy",
+                "appid": 1289380,
+                "name": "Sheltered 2",
+                "positive": 923,
+                "negative": 1103,
+                "price": 3.99,
+                "cost_per_hour": 0.13766532489936745,
+                "hours": 28.983333333333334,
+                "positive_percentage": 45.55774925962488
+            },
+            {
+                "genre": "Strategy",
+                "appid": 603850,
+                "name": "Age of History II",
+                "positive": 43535,
+                "negative": 4924,
+                "price": 5.99,
+                "cost_per_hour": 0.1868954758190328,
+                "hours": 32.05,
+                "positive_percentage": 89.83883282775129
+            }
+        ],
+        "Racing": [
+            {
+                "genre": "Racing",
+                "appid": 1287590,
+                "name": "Tour de France 2020",
+                "positive": 98,
+                "negative": 24,
+                "price": 19.99,
+                "cost_per_hour": 0.34896712249054407,
+                "hours": 57.28333333333333,
+                "positive_percentage": 80.32786885245902
+            },
+            {
+                "genre": "Racing",
+                "appid": 1520370,
+                "name": "Mon Bazou",
+                "positive": 20209,
+                "negative": 569,
+                "price": 15.99,
+                "cost_per_hour": 0.4737777777777778,
+                "hours": 33.75,
+                "positive_percentage": 97.2615266146886
+            },
+            {
+                "genre": "Racing",
+                "appid": 1290220,
+                "name": "Elasto Mania Remastered",
+                "positive": 261,
+                "negative": 4,
+                "price": 9.99,
+                "cost_per_hour": 0.6128834355828221,
+                "hours": 16.3,
+                "positive_percentage": 98.49056603773585
+            }
+        ],
+        "Massively Multiplayer": [
+            {
+                "genre": "Massively Multiplayer",
+                "appid": 359320,
+                "name": "Elite Dangerous",
+                "positive": 63800,
+                "negative": 19541,
+                "price": 4.99,
+                "cost_per_hour": 0.20120967741935483,
+                "hours": 24.8,
+                "positive_percentage": 76.55295712794424
+            },
+            {
+                "genre": "Massively Multiplayer",
+                "appid": 2399830,
+                "name": "ARK: Survival Ascended",
+                "positive": 67638,
+                "negative": 44179,
+                "price": 11.24,
+                "cost_per_hour": 0.20567246111619397,
+                "hours": 54.65,
+                "positive_percentage": 60.489907616909775
+            },
+            {
+                "genre": "Massively Multiplayer",
+                "appid": 903950,
+                "name": "Last Oasis",
+                "positive": 12985,
+                "negative": 7459,
+                "price": 9.89,
+                "cost_per_hour": 0.3337457817772779,
+                "hours": 29.633333333333333,
+                "positive_percentage": 63.5149677166895
+            }
+        ]
+    }
+}
