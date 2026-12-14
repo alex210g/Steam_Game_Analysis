@@ -1,23 +1,25 @@
 ## The problem 
+
 Steam is a video game and software retailer that most PC players on Windows and Linux use to get games and connect with friends. 
 
-Steam has sales and consistent discounts throughout the year and I have found myself buying games when they are cheap and have also noticed that there are a lot of games that I have bought to get a good deal that I have still not opened years later. So even though it cost me less than $10, it's straight negative money with no value because I have never used what was purchased. This is something that my friends have encountered as well with Steam sales and deals. So I wanted to assess what games were actually worth your money, and look at each genre to see if some were more valuable than others. 
+Steam has sales and consistent discounts throughout the year and I have found myself buying games when they are cheap and have also noticed that there are a lot of games that I have bought to get a good deal on, that I have still not opened years later. So even though it cost me less than $10, it's straight negative money with no value because I have never used what was purchased. This is something that my friends have encountered as well with Steam sales and deals. So I wanted to assess what games were actually worth your money, and look at each genre to see if some were more valuable than others. 
 
 These were the core questions I wanted to answer: 
 1. **What is the cost per hour for paid games?**
 2. **What are the most valuable games per genre, and what is the most valuable genre?**
 3. **How do reviews scale with cost per hour and genre?**
 
-
 ## How I Solved It
-I used the SteamSpy API to get data that it gets from Steam user data. 
+
+I used the SteamSpy API to get the Steam user data it collects.
+
 For specifics with the code: 
 * I saved the raw JSON to a folder within the repo called data. This is then loaded and cleaned to be better handled for CPH and other analysis. 
 * I filtered out games that had 0 hours and <=50 reviews.
 * Split the data by free vs paid games. Next I sorted paid games by cost per hour (lowest first), free games by median hours(most first), the median cost per hour for each genre, then finally stored that in results.json.
 * To sort the data I used sorted(), the reason I used it was that it did not manipulate the original list and it was efficient by using Timsort which after looking into it is a hybrid of merge sort and insertion sort and is O(N log N) worst case and O(n) if the data is already sorted. 
 
-Now there are some free games on Steam, so I handled those separately because they are obviously going to get you the most efficient cost per hour (CPH), because they cost $0, and they do not cost you anything else other than the space on your PC. Another caveat is that I did not use the average hours played to calculate CPH, I used the median to give less weight to the outliers of people who play the games way more or way less than the normal person. My first idea was to somehow create a specific metric that included cost, hours played, and included reviews. I couldn't decide on a good way to do that, so I just decided to show that alongside the other metrics. 
+Now there are some free games on Steam, so I handled those separately because they are obviously going to get you the most efficient cost per hour (CPH), because they cost $0, and they do not cost you anything else other than the space on your PC. Another caveat is that I did not use the average hours played to calculate CPH, I used the median to give less weight to the outliers of people who play the games way more or way less than the normal person. My first idea was to somehow create a specific metric that included cost, hours played, and reviews. I couldn't decide on a good way to do that, so I decided to show that alongside the other metrics. 
 
 ## What I Found
 
@@ -50,9 +52,8 @@ These also end up being the most valuable games, so there is a bit of a caveat t
 | Blind Drive            | $9.99  | ~4 min          | $149.85       | 96.9%            |
 | 3D Math – Ultra        | $4.99  | ~2 min          | $149.70       | 92.3%            |
 
-
 **Biggest games**
-The games that are the biggest and most owned are mostly free games. The first games in 7 of 9 genres (Dec 9) were free games. The average vs the median was also a very big gap. On one game (original Counter-Strike) the average was 190 hours played vs 2.6 for the median. 
+The games that are the biggest and most owned are mostly free games. The first games in 7 of 9 genres (Dec 9) were free games. The average vs. the median was also a very big gap. On one game (original Counter-Strike) the average was 190 hours played vs 2.6 for the median. 
 
 Some of the top free games: 
 CS:GO (~131 hrs), Team Fortress 2 (~76 hrs), and Dota 2 (~39 hrs). These are all long-running multiplayer games. 
@@ -72,13 +73,14 @@ The best value genre was RPG on Dec 9 and Massively Multiplayer after I added th
 | Action                | $2.72                  | $2.62                  |
 | Racing                | $3.24                  | $3.17                  |
 | Sports                | **$3.54 (worst)**      | **$4.22 (worst)**      |
+
 **How do reviews scale with cost per hour and genre?**
 - **Blind Drive:** 96.9% positive, but it had a 4-minute median while also being among the worst for value. So it seems that the people who actually played it loved it, and others didn't really play it at all. 
 - **Blood Bowl: Death Zone:** 24.9% positive and was also among the worst for value. 
 - **Sheltered 2:** Top 3 value for several genres and 46% positive reviews. It was cheap per hour, but most people did not like it. 
 - **Most of the top value games are well reviewed** 90%+, so the best value games and highest reviewed ones line up well. 
 
-Having separate measures for reviews and cost per hour was more valuable than having a sort of combined statistic like I originally planned because reviews are able to tell you whether people like the game and cost per hour tells you how long it was open on their PC. 
+Having separate measures for reviews and cost per hour was more valuable than having a combined statistic like I originally planned because reviews are able to tell you whether people like the game and cost per hour tells you how long it was open on their PC. 
 
 *The games I mentioned may change with every single pull as well.*
 ## Limitations
