@@ -1,3 +1,5 @@
+# What Steam games are worth your money? 
+
 ## The problem 
 
 Steam is a video game and software retailer that most PC players on Windows and Linux use to get games and connect with friends. 
@@ -14,16 +16,16 @@ These were the core questions I wanted to answer:
 I used the SteamSpy API to get the Steam user data it collects.
 
 For specifics with the code: 
-* I saved the raw JSON to a folder within the repo called data. This is then loaded and cleaned to be better handled for CPH and other analysis. 
-* I filtered out games that had 0 hours and <=50 reviews.
-* Split the data by free vs paid games. Next I sorted paid games by cost per hour (lowest first), free games by median hours(most first), the median cost per hour for each genre, then finally stored that in results.json.
-* To sort the data I used sorted(), the reason I used it was that it did not manipulate the original list and it was efficient by using Timsort which after looking into it is a hybrid of merge sort and insertion sort and is O(N log N) worst case and O(n) if the data is already sorted. 
+* I saved the raw JSON to a folder within the repo called data. This is then loaded and cleaned to be better handled for CPH (cost per hour) and other analysis. 
+* I filtered out games that had 0 hours or <=50 reviews.
+* Split the data by free vs paid games. Next I sorted paid games by cost per hour (lowest first), free games by median hours (most first), the median cost per hour for each genre, then finally stored that in results.json.
+* To sort the data I used sorted(), the reason I used it was that it did not manipulate the original list and it was efficient by using Timsort which after looking into it is a hybrid of merge sort and insertion sort and is O(N log N) worst case.
 
-Now there are some free games on Steam, so I handled those separately because they are obviously going to get you the most efficient cost per hour (CPH), because they cost $0, and they do not cost you anything else other than the space on your PC. Another caveat is that I did not use the average hours played to calculate CPH, I used the median to give less weight to the outliers of people who play the games way more or way less than the normal person. My first idea was to somehow create a specific metric that included cost, hours played, and reviews. I couldn't decide on a good way to do that, so I decided to show that alongside the other metrics. 
+Now there are some free games on Steam, so I handled those separately because they are obviously going to get you the most efficient CPH, because they cost $0, and they do not cost you anything else other than the space on your PC. Another caveat is that I did not use the average hours played to calculate CPH, I used the median to give less weight to the outliers of people who play the games way more or way less than the normal person. My first idea was to somehow create a specific metric that included cost, hours played, and reviews. I couldn't decide on a good way to do that, so I decided to show that alongside the other metrics. 
 
 ## What I Found
 
-One of the biggest things that I found is that the data changes a lot day to day from the API. So like I mentioned above, that is worth knowing when looking at the analysis. 
+One of the biggest things that I found is that the data changes a lot day to day from the API.  
 
 **Most and least valuable games**
 
@@ -91,7 +93,7 @@ I ran into some limitations with the data that SteamSpy has and the owner of the
 
 Some of the data shifts day to day, so I am not sure I would say this is an end all be all set of data, but is more of a good to know. I think it's useful, but to a point. 
 
-39% of games had a median playtime of 0. 
+39% of games had a median playtime of 0. These games were dropped from the CPH calculation to only cover games that people actually opened.
 
 *I found this from a later pull (Dec 13), but SteamSpy sometimes returns empty results for a genre (still status 200). The program detects this, warns, and keeps the last complete dataset instead of overwriting it. 
 
@@ -107,6 +109,15 @@ It was also interesting to find out that just because a game was played for a hi
 
 ## How to Run
 
+Install `requests`
+```
+pip install -r requirements.txt
+```
+Then run:
+```
+python3 final_project.py
+```
+
 Running the script is simple and the only thing that is worth knowing or changing is the pull_new_data variable at the top of the file. I set this as a manual toggle to pull new data or not so that the API does not rate limit you or freeze you out. Pulling data is only necessary once a day as the API only updates once a day. So change that variable to True to pull new data. 
 
 *There is a comment at the top of the program explaining this clearly. 
@@ -116,5 +127,5 @@ These are some things that I have considered doing in the future.
 
 * Expanding beyond the genres that I pulled to about 60,000 games that SteamSpy has, this may include a lot of software that is not games and that is why I limited the current version to only have the genres in it. The 60,000 items would take a lot longer of a pull as well. 
 * Expanding to player-voted tags as well, this could expand what games fit into each genre and be more accurate or less accurate based on what players themselves feel a game is. 
-* Some non games still make it into my current data, so making sure that every one is filtered out would be interesting as well. This is because they will be tagged with a genre tag that is sort of inaccurate, this is because of the SteamSpy API. 
+* Some non games still make it into my current data, so making sure that every one is filtered out would be interesting as well. This is because they will be tagged with a genre tag that is sort of inaccurate, and because of the SteamSpy API. 
 * I am currently storing each pull of the data as a specific day file, so expanding to historical pulls as well could make this interesting and is possible in the future as more pulls occur. 
