@@ -101,7 +101,7 @@ The fix was pretty simple and I just needed to save after the loop and only save
 
 Next I had print lines showing what the API returned for the return code and even though you can hit it and it will give you a 200 code, it does not mean that it actually gave you data. So making the script check for that was an important add that I did not think about or plan for in the beginning. 
 
-It was also interesting to find out that just because a game was played for a high amount of time, did not mean that it was going to have high positive reviews. Meaning that there may just be a small group of people who really love the game and play it a ton and the masses don't like it, or other things could cause that as well. 
+It was also interesting to find out that just because a game was played for a high amount of time, did not mean that it was going to have high positive reviews.
 
 ## How to Run
 
