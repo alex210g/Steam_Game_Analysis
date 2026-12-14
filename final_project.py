@@ -5,10 +5,20 @@ import os
 from datetime import date
 
 
+
+
+###########################################
+#ANDY CHANGE pull_new_data to TRUE TO PULL NEW DATA
+pull_new_data = False
+# False lets the script run without pulling new data. 
+# True pulls new data from the api and the script will use that. 
+###########################################
+
 today = date.today()
-pull_new_data = True
+
 curr_dir = os.path.dirname(__file__)
 
+#list of genres to use for pulls and storing each one separately. 
 genres = ["Action", "Adventure", "Casual", "Indie", "RPG","Simulation", "Sports", "Strategy", "Racing", "Massively Multiplayer"]
 
 def pull_genre(genre): 
@@ -20,7 +30,6 @@ def pull_genre(genre):
     print(url)
 
     request_game_data = requests.get(url)
-    print(request_game_data.status_code)
     games_dct = json.loads(request_game_data.text) 
 
     return games_dct
@@ -34,7 +43,9 @@ if pull_new_data:
         else: 
             print(f"Genre {genre} returned no games.")
         sleep(1) # sleep for 1 second to avoid overloading the api and getting rate limited. 
-    if len(all_genres) > 0:
+
+    ## This handles incomplete data and genres returning empty. I decded to now overwrite the data if it returns incomplete instead of only have say 4-5 genres to analyze. So if not all genres return data, the original data will be used from the last complete pull. 
+    if len(all_genres) == len(genres):
         # Save the lastest pull (this is the file always used below)
         with open(curr_dir +"/" + "data/games.json", "w") as f: 
             json.dump(all_genres, f, indent=4)
@@ -43,7 +54,7 @@ if pull_new_data:
         with open(curr_dir +"/" + f"data/games_{today}.json", "w") as f: 
             json.dump(all_genres, f, indent=4)
     else:
-        print("No genres returned any games.")
+        print("Not every genre returned games, so the saved data was not replaced.")
 
 with open(curr_dir + "/data/games.json", "r") as f:
     genres_data = json.load(f)
